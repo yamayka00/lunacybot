@@ -1,22 +1,28 @@
 import { Application, TeamMember, Stats, BotUser } from './types';
 
-// На Railway фронтенд и бот на одном домене (бот раздаёт dist/)
+// API URL — определяется автоматически:
+// На Railway: фронтенд и бот на одном домене (бот раздаёт dist/)
 // Локально: localhost:3001
-// В продакшене: тот же домен откуда загружена страница
-const API_BASE = window.location.origin;
+const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:3001'
+  : window.location.origin;
 
 function getTelegramId(): string {
+  // 1. Из Telegram Web App
   try {
-    const tg = (window as unknown as Record<string, unknown>).Telegram as { WebApp?: { initDataUnsafe?: { user?: { id?: number } } } } | undefined;
+    const w = window as unknown as Record<string, unknown>;
+    const tg = w.Telegram as { WebApp?: { initDataUnsafe?: { user?: { id?: number } } } } | undefined;
     if (tg?.WebApp?.initDataUnsafe?.user?.id) {
       return tg.WebApp.initDataUnsafe.user.id.toString();
     }
   } catch { /* ignore */ }
-  
+
+  // 2. Из URL параметра ?tg_id=123
   const params = new URLSearchParams(window.location.search);
   const idParam = params.get('tg_id');
   if (idParam) return idParam;
-  
+
+  // 3. Дефолтный ID (замени на свой!)
   return '7822594120';
 }
 
