@@ -3,7 +3,7 @@ import { Application, TeamMember, Stats, BotUser } from './types';
 // API URL — бот на Railway, фронтенд на Netlify
 const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   ? 'http://localhost:3001'
-  : 'https://lunacybot-production.up.railway.app/';
+  : 'https://lunacybot-production.up.railway.app';
 
 function getTelegramId(): string {
   // 1. Из Telegram Web App
@@ -33,12 +33,12 @@ async function apiRequest(path: string, options?: RequestInit) {
       ...(options?.headers || {}),
     },
   });
-  
+
   if (!res.ok) {
     const err = await res.json().catch(() => ({ error: 'Ошибка сервера' }));
     throw new Error(err.error || 'Ошибка');
   }
-  
+
   return res.json();
 }
 
