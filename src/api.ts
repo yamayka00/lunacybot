@@ -1,11 +1,9 @@
 import { Application, TeamMember, Stats, BotUser } from './types';
 
-// API URL — определяется автоматически:
-// На Railway: фронтенд и бот на одном домене (бот раздаёт dist/)
-// Локально: localhost:3001
+// API URL — бот на Railway, фронтенд на Netlify
 const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   ? 'http://localhost:3001'
-  : window.location.origin;
+  : 'https://lunacybot-production.up.railway.app';
 
 function getTelegramId(): string {
   // 1. Из Telegram Web App
